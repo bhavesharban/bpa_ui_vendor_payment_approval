@@ -1,0 +1,93 @@
+_schema-version: "3.2"
+ID: vendor_payment_approval_mta
+version: 0.0.1
+modules:
+- name: vendor_payment_approval_mta-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: vendor_payment_approval_mta-destination-service
+    parameters:
+      content-target: true
+  - name: vendor_payment_approval_mta_html_repo_host
+    parameters:
+      service-key:
+        name: vendor_payment_approval_mta_html_repo_host-key
+  - name: uaa_vendor_payment_approval_mta
+    parameters:
+      service-key:
+        name: uaa_vendor_payment_approval_mta-key
+  parameters:
+    content:
+      subaccount:
+        destinations:
+        - Name: vendor_payment_approval_vendor_payment_approval_mta_html_repo_host
+          ServiceInstanceName: vendor_payment_approval_mta-html5-app-host-service
+          ServiceKeyName: vendor_payment_approval_mta_html_repo_host-key
+          sap.cloud.service: vendor_payment_approval
+        - Authentication: OAuth2UserTokenExchange
+          Name: vendor_payment_approval_uaa_vendor_payment_approval_mta
+          ServiceInstanceName: vendor_payment_approval_mta-xsuaa-service
+          ServiceKeyName: uaa_vendor_payment_approval_mta-key
+          sap.cloud.service: vendor_payment_approval
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+- name: vendor_payment_approval_mta-app-content
+  type: com.sap.application.content
+  path: resources
+  requires:
+  - name: vendor_payment_approval_mta_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - comibsvendorpaymentapproval.zip
+      name: comibsvendorpaymentapproval
+      target-path: resources/
+- name: comibsvendorpaymentapproval
+  type: html5
+  path: vendor_payment_approval
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: vendor_payment_approval_mta-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: vendor_payment_approval_mta-destination-service
+    service-plan: lite
+- name: vendor_payment_approval_mta_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: vendor_payment_approval_mta-html5-app-host-service
+    service-plan: app-host
+- name: uaa_vendor_payment_approval_mta
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: vendor_payment_approval_mta-xsuaa-service
+    service-plan: application
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true

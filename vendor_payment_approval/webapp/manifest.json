@@ -1,0 +1,839 @@
+{
+  "_version": "1.26.0",
+  "sap.app": {
+    "id": "com.ibs.vendorpaymentapproval",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.8.4",
+      "toolsId": "438754a8-fc55-44be-9e6c-5b1b4ecedb3b"
+    },
+    "dataSources": {
+      
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.82.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.ibs.vendorpaymentapproval.i18n.i18n"
+        }
+      },
+      "API_SUPPLIERINVOICE_PROCESS_SRV": {
+        "dataSource": "API_SUPPLIERINVOICE_PROCESS_SRV",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "com.ibs.vendorpaymentapproval.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "RouteMyTaskUI",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMyTaskUI"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMyTaskUI": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "MyTaskUI",
+          "viewName": "MyTaskUI",
+          "isTaskUI": true
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.ibs.vendorpaymentapproval.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "vendor_payment_approval"
+  },
+  "sap.bpa.task": {
+    "_version": "1.0.0",
+    "outcomes": [
+      {
+        "id": "approve",
+        "label": "Approve"
+      },
+      {
+        "id": "reject",
+        "label": "Reject"
+      }
+    ],
+    "inputs": {
+      "$schema": "http://json-schema.org/draft-07/schema",
+      "title": "input",
+      "type": "object",
+      "required": [],
+      "properties": {
+        "approval_details": {
+          "type": "object",
+          "properties": {
+            "approver1_email": {
+              "type": "string",
+              "title": "Approver 1 Email"
+            },
+            "approval1_completed_date": {
+              "type": "string",
+              "title": "Approval 1 Completed Date"
+            },
+            "approver2_email": {
+              "type": "string",
+              "title": "Approver 2 Email"
+            },
+            "approval2_completed_date": {
+              "type": "string",
+              "title": "Approval 2 Completed Date"
+            },
+            "approver3_email": {
+              "type": "string",
+              "title": "Approver 3 Email"
+            },
+            "approval3_completed_date": {
+              "type": "string",
+              "title": "Approval 3 Completed Date"
+            },
+            "approver1_comment": {
+              "type": "string",
+              "title": "Approver 1 Comment"
+            },
+            "approver2_comment": {
+              "type": "string",
+              "title": "Approver 2 Comment"
+            },
+            "approver3_comment": {
+              "type": "string",
+              "title": "Approver 3 Comment"
+            },
+            "max_level": {
+              "type": "number",
+              "title": "Maximum Approval Level"
+            },
+            "level_count": {
+              "type": "number",
+              "title": "Approval Level Count"
+            },
+            "comment": {
+              "type": "string",
+              "title": "Comment"
+            },
+            "prev_comment": {
+              "type": "string",
+              "title": "Previous Comment"
+            },
+            "approver4_comment": {
+              "type": "string",
+              "title": "Approver4 Comment"
+            },
+            "approver4_email": {
+              "type": "string",
+              "title": "Approver4 Email"
+            },
+            "approval4_completed_date": {
+              "type": "string",
+              "title": "Approval 4 Completed Date"
+            },
+            "approver5_email": {
+              "type": "string",
+              "title": "Approver5 Email"
+            },
+            "approval5_completed_date": {
+              "type": "string",
+              "title": "Approval 5 Completed Date"
+            },
+            "approver5_comment": {
+              "type": "string",
+              "title": "Approver5_comment"
+            },
+            "userDescription": {
+              "type": "string",
+              "title": "User Name"
+            },
+            "accountingDocCreatedByUser": {
+              "type": "string",
+              "title": "Created By"
+            }
+          }
+        },
+        "process_details": {
+          "type": "object",
+          "properties": {
+            "initiator_email": {
+              "type": "string",
+              "title": "Initiator Email"
+            },
+            "approval_status": {
+              "type": "string",
+              "title": "Approval Status"
+            },
+            "approval_date": {
+              "type": "string",
+              "title": "Approval Date"
+            },
+            "workflow_step": {
+              "type": "string",
+              "title": "Workflow Step"
+            },
+            "reason_for_rejection": {
+              "type": "string",
+              "title": "Reason for Rejection"
+            },
+            "current_approver_email": {
+              "type": "string",
+              "title": "Current Approver Email"
+            },
+            "request_number": {
+              "type": "string",
+              "title": "Request Number"
+            },
+            "creation_date": {
+              "type": "string",
+              "title": "Creation Date"
+            }
+
+ 
+          }
+        },
+        "header_details": {
+          "type": "object",
+          "properties": {
+            "company_code": {
+              "type": "string",
+              "title": "Company Code"
+            },
+            "company_name": {
+              "type": "string",
+              "title": "Company Name"
+            },
+            "supplier": {
+              "type": "string",
+              "title": "Supplier ID"
+            },
+            "supplier_name": {
+              "type": "string",
+              "title": "Supplier Name"
+            },
+            "payment_method": {
+              "type": "string",
+              "title": "Payment Method Code"
+            },
+            "payment_method_text": {
+              "type": "string",
+              "title": "Payment Method Description"
+            },
+            "house_bank_id": {
+              "type": "string",
+              "title": "House Bank ID"
+            },
+            "house_bank_id_text": {
+              "type": "string",
+              "title": "House Bank Description"
+            },
+            "account_type": {
+              "type": "string",
+              "title": "Account Type Code"
+            },
+            "account_type_text": {
+              "type": "string",
+              "title": "Account Type Description"
+            },
+            "document_date": {
+              "type": "string",
+              "title": "Document Date"
+            },
+            "posting_date": {
+              "type": "string",
+              "title": "Posting Date"
+            },
+            "amount_in_doc_currency": {
+              "type": "string",
+              "title": "Amount in Document Currency"
+            },
+            "amount_in_doc_currency_text": {
+              "type": "string",
+              "title": "Amount in Document Currency (Text)"
+            },
+            "document_currency": {
+              "type": "string",
+              "title": "Document Currency Code"
+            },
+            "document_currency_text": {
+              "type": "string",
+              "title": "Document Currency Description"
+            },
+            "reference_number": {
+              "type": "string",
+              "title": "Reference Number"
+            },
+            "sap_doc_number": {
+              "type": "string",
+              "title": "SAP Document Number"
+            },
+            "payment_document": {
+              "type": "string",
+              "title": "payment_document"
+            },
+            "payment_document_text": {
+              "type": "string",
+              "title": "payment_document_text"
+            },
+            "fiscal_year": {
+              "type": "string",
+              "title": "Fiscal Year"
+            },
+            "supplier_fiscal_year": {
+              "type": "string",
+              "title": "Supplier Fiscal year"
+            },
+            "payment_blocking_reason": {
+              "type": "string",
+              "title": "Payment Blocking Reason"
+            },
+            "supplier_invoice": {
+              "type": "string",
+              "title": "Supplier Invoice"
+            },
+            "outstanding_balance": {
+              "type": "string",
+              "title": "Outstanding Balance"
+            },
+            "due_date": {
+              "type": "string",
+              "title": "Due Date"
+            },
+            "po_number": {
+              "type": "string",
+              "title": "PO Number"
+            },
+            "grn_number": {
+              "type": "string",
+              "title": "GRN Number"
+            },
+            "material_code": {
+              "type": "string",
+              "title": "Material Code"
+            },
+            "material_desc": {
+              "type": "string",
+              "title": "Material Description"
+            },
+            "payment_term": {
+              "type": "string",
+              "title": "Payment Term"
+            },
+            "bank_name": {
+              "type": "string",
+              "title": "Bank Name"
+            },
+            "ifsc_code": {
+              "type": "string",
+              "title": "IFSC Code"
+          
+            },
+            "bank_account_number": {
+              "type": "string",
+              "title": "Bank Account Number"
+            },
+            "plant": {
+              "type": "string",
+              "title": "Plant"
+            },
+            "plant_name": {
+              "type": "string",
+              "title": "Plant Name"
+            }
+          }
+        },
+        "items_details": {
+          "type": "array",
+          "items":
+            {
+              "type": "object",
+              "properties": {
+                "line_item_number": {
+                  "type": "string"
+                },
+                "amount_local_currency": {
+                  "type": "string"
+                },
+                "amount_paid": {
+                  "type": "string"
+                },
+                "open_amount": {
+                  "type": "string"
+                },
+                "basline_date_of_payment": {
+                  "type": "string"
+                },
+                "due_date": {
+                  "type": "string"
+                },
+                "assignment": {
+                  "type": "string"
+                },
+                "remarks_notes": {
+                  "type": "string"
+                },
+                "reconciliation_account": {
+                  "type": "string"
+                },
+                "cost_center": {
+                  "type": "string"
+                },
+                "profit_center": {
+                  "type": "string"
+                },
+                "business_place": {
+                  "type": "string"
+                },
+                "document_type": {
+                  "type": "string"
+                },
+                "clearing_document_number": {
+                  "type": "string"
+                },
+                "gl_indicator": {
+                  "type": "string"
+                },
+                "invoice_reference": {
+                  "type": "string"
+                },
+                "purchase_order_number": {
+                  "type": "string"
+                },
+                "gr_ir_indicator": {
+                  "type": "string"
+                },
+                "tax_code": {
+                  "type": "string"
+                },
+                "withholding_tax_code": {
+                  "type": "string"
+                }
+              }
+            }
+        }
+      }
+    },
+    "outputs": {
+      "$schema": "http://json-schema.org/draft-07/schema",
+      "title": "output",
+      "type": "object",
+      "required": [],
+      "properties": {
+        "approval_details": {
+          "type": "object",
+          "properties": {
+            "approver1_email": {
+              "type": "string",
+              "title": "Approver 1 Email"
+            },
+            "approval1_completed_date": {
+              "type": "string",
+              "title": "Approval 1 Completed Date"
+            },
+            "approver2_email": {
+              "type": "string",
+              "title": "Approver 2 Email"
+            },
+            "approval2_completed_date": {
+              "type": "string",
+              "title": "Approval 2 Completed Date"
+            },
+            "approver3_email": {
+              "type": "string",
+              "title": "Approver 3 Email"
+            },
+            "approval3_completed_date": {
+              "type": "string",
+              "title": "Approval 3 Completed Date"
+            },
+            "approver1_comment": {
+              "type": "string",
+              "title": "Approver 1 Comment"
+            },
+            "approver2_comment": {
+              "type": "string",
+              "title": "Approver 2 Comment"
+            },
+            "approver3_comment": {
+              "type": "string",
+              "title": "Approver 3 Comment"
+            },
+            "max_level": {
+              "type": "number",
+              "title": "Maximum Approval Level"
+            },
+            "level_count": {
+              "type": "number",
+              "title": "Approval Level Count"
+            },
+            "comment": {
+              "type": "string",
+              "title": "comment"
+            },
+            "prev_comment": {
+              "type": "string",
+              "title": "Previous Comment"
+            },
+            "approver4_comment": {
+              "type": "string",
+              "title": "Approver4 Comment"
+            },
+            "approver4_email": {
+              "type": "string",
+              "title": "Approver4 Email"
+            },
+            "approval4_completed_date": {
+              "type": "string",
+              "title": "Approval 4 Completed Date"
+            },
+            "approver5_email": {
+              "type": "string",
+              "title": "Approver5 Email"
+            },
+            "approval5_completed_date": {
+              "type": "string",
+              "title": "Approval 5 Completed Date"
+            },
+            "approver5_comment": {
+              "type": "string",
+              "title": "Approver5_comment"
+            },
+            "userDescription": {
+              "type": "string",
+              "title": "User Name"
+            },
+            "accountingDocCreatedByUser": {
+              "type": "string",
+              "title": "Created By"
+            }
+          }
+        },
+        "process_details": {
+          "type": "object",
+          "properties": {
+            "initiator_email": {
+              "type": "string",
+              "title": "Initiator Email"
+            },
+            "approval_status": {
+              "type": "string",
+              "title": "Approval Status"
+            },
+            "approval_date": {
+              "type": "string",
+              "title": "Approval Date"
+            },
+            "workflow_step": {
+              "type": "string",
+              "title": "Workflow Step"
+            },
+            "reason_for_rejection": {
+              "type": "string",
+              "title": "Reason for Rejection"
+            },
+            "current_approver_email": {
+              "type": "string",
+              "title": "Current Approver Email"
+            },
+            "request_number": {
+              "type": "string",
+              "title": "Request Number"
+            },
+            "creation_date": {
+              "type": "string",
+              "title": "Creation Date"
+            }
+          }
+        },
+        "header_details": {
+          "type": "object",
+          "properties": {
+            "company_code": {
+              "type": "string",
+              "title": "Company Code"
+            },
+            "company_name": {
+              "type": "string",
+              "title": "Company Name"
+            },
+            "supplier": {
+              "type": "string",
+              "title": "Supplier ID"
+            },
+            "supplier_name": {
+              "type": "string",
+              "title": "Supplier Name"
+            },
+            "payment_method": {
+              "type": "string",
+              "title": "Payment Method Code"
+            },
+            "payment_method_text": {
+              "type": "string",
+              "title": "Payment Method Description"
+            },
+            "house_bank_id": {
+              "type": "string",
+              "title": "House Bank ID"
+            },
+            "house_bank_id_text": {
+              "type": "string",
+              "title": "House Bank Description"
+            },
+            "account_type": {
+              "type": "string",
+              "title": "Account Type Code"
+            },
+            "account_type_text": {
+              "type": "string",
+              "title": "Account Type Description"
+            },
+            "document_date": {
+              "type": "string",
+              "title": "Document Date"
+            },
+            "posting_date": {
+              "type": "string",
+              "title": "Posting Date"
+            },
+            "amount_in_doc_currency": {
+              "type": "string",
+              "title": "Amount in Document Currency"
+            },
+            "amount_in_doc_currency_text": {
+              "type": "string",
+              "title": "Amount in Document Currency (Text)"
+            },
+            "document_currency": {
+              "type": "string",
+              "title": "Document Currency Code"
+            },
+            "document_currency_text": {
+              "type": "string",
+              "title": "Document Currency Description"
+            },
+            "reference_number": {
+              "type": "string",
+              "title": "Reference Number"
+            },
+            "sap_doc_number": {
+              "type": "string",
+              "title": "SAP Document Number"
+            },
+            "payment_document": {
+              "type": "string",
+              "title": "payment_document"
+            },
+            "payment_document_text": {
+              "type": "string",
+              "title": "payment_document_text"
+            },
+            "fiscal_year": {
+              "type": "string",
+              "title": "Fiscal Year"
+            },
+            "supplier_fiscal_year": {
+              "type": "string",
+              "title": "Supplier Fiscal year"
+            },
+            "payment_blocking_reason": {
+              "type": "string",
+              "title": "Payment Blocking Reason"
+            },
+            "supplier_invoice": {
+              "type": "string",
+              "title": "Supplier Invoice"
+            },
+            "outstanding_balance": {
+              "type": "string",
+              "title": "Outstanding Balance"
+            },
+            "due_date": {
+              "type": "string",
+              "title": "Due Date"
+            },
+            "po_number": {
+              "type": "string",
+              "title": "PO Number"
+            },
+            "grn_number": {
+              "type": "string",
+              "title": "GRN Number"
+            },
+            "material_code": {
+              "type": "string",
+              "title": "Material Code"
+            },
+            "material_desc": {
+              "type": "string",
+              "title": "Material Description"
+            },
+            "payment_term": {
+              "type": "string",
+              "title": "Payment Term"
+            },
+            "bank_name": {
+              "type": "string",
+              "title": "Bank Name"
+            },
+            "ifsc_code": {
+              "type": "string",
+              "title": "IFSC Code"
+            },
+            "bank_account_number": {
+              "type": "string",
+              "title": "Bank Account Number"
+            },
+            "plant": {
+              "type": "string",
+              "title": "Plant"
+            },
+            "plant_name": {
+              "type": "string",
+              "title": "Plant Name"
+            }
+          }
+        },
+        "items_details": {
+          "type": "array",
+          "items": 
+            {
+              "type": "object",
+              "properties": {
+                "line_item_number": {
+                  "type": "string"
+                },
+                "amount_local_currency": {
+                  "type": "string"
+                },
+                "amount_paid": {
+                  "type": "string"
+                },
+                "open_amount": {
+                  "type": "string"
+                },
+                "basline_date_of_payment": {
+                  "type": "string"
+                },
+                "due_date": {
+                  "type": "string"
+                },
+                "assignment": {
+                  "type": "string"
+                },
+                "remarks_notes": {
+                  "type": "string"
+                },
+                "reconciliation_account": {
+                  "type": "string"
+                },
+                "cost_center": {
+                  "type": "string"
+                },
+                "profit_center": {
+                  "type": "string"
+                },
+                "business_place": {
+                  "type": "string"
+                },
+                "document_type": {
+                  "type": "string"
+                },
+                "clearing_document_number": {
+                  "type": "string"
+                },
+                "gl_indicator": {
+                  "type": "string"
+                },
+                "invoice_reference": {
+                  "type": "string"
+                },
+                "purchase_order_number": {
+                  "type": "string"
+                },
+                "gr_ir_indicator": {
+                  "type": "string"
+                },
+                "tax_code": {
+                  "type": "string"
+                },
+                "withholding_tax_code": {
+                  "type": "string"
+                }
+              }
+            }
+        }
+      }
+    },
+    "category": "approval"
+  }
+}
